@@ -12,6 +12,7 @@ import com.sygic.example.sygicdeviceid.databinding.ActivityMainBinding
 import java.util.*
 
 private const val KEY_ID = "id"
+private const val KEY_AID = "aid"
 private const val KEY_PRODUCT = "product"
 
 class MainActivity : AppCompatActivity() {
@@ -19,14 +20,14 @@ class MainActivity : AppCompatActivity() {
     // use "content://com.sygic.fleet.provider/id" for Sygic Professional navigation
     // use "content://com.sygic.truck.provider/id" for Sygic Truck navigation
     private val sygicProviderUri = Uri.parse("content://com.sygic.fleet.provider/id")
+    private val sygicProviderAlternativeUri = Uri.parse("content://com.sygic.fleet.provider/aid")
     private val sygicProviderProductUri = Uri.parse("content://com.sygic.fleet.provider/product")
     private var _binding: ActivityMainBinding? = null
     private val binding get() = _binding!!
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        _binding = ActivityMainBinding.inflate(layoutInflater)
-
+        _binding = ActivityMainBinding.inflate(layoutInflater, null, false)
         setContentView(binding.root)
 
         binding.btnGetId.setOnClickListener {
@@ -41,11 +42,15 @@ class MainActivity : AppCompatActivity() {
             binding.editId.setText(UUID.randomUUID().toString(), TextView.BufferType.EDITABLE)
         }
 
+        binding.btnAGetId.setOnClickListener {
+            binding.tvAGetId.setText(getAlternativeId() ?: "No alternative ID set")
+        }
+
         binding.btnSetId.setOnClickListener {
             val newId = binding.editId.text.toString()
-            if (!TextUtils.isEmpty(newId)) {
+            if(!TextUtils.isEmpty(newId)) {
                 val success = setSygicId(newId)
-                val msg = if (success) "New ID set successfully" else "Failed to set ID"
+                val msg = if(success) "New ID set successfully" else "Failed to set ID"
                 Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
             }
         }
@@ -61,6 +66,14 @@ class MainActivity : AppCompatActivity() {
     /** Returns Sygic device ID or null if device ID can't be read. */
     private fun getSygicId(): String? {
         contentResolver.query(sygicProviderUri, arrayOf(KEY_ID), null, null, null)?.use {
+            return if (it.moveToFirst()) it.getStringOrNull(0) else null
+        }
+        return null
+    }
+
+    /** Returns Sygic device ID or null if device ID can't be read. */
+    private fun getAlternativeId(): String? {
+        contentResolver.query(sygicProviderAlternativeUri, arrayOf(KEY_AID), null, null, null)?.use {
             return if (it.moveToFirst()) it.getStringOrNull(0) else null
         }
         return null
