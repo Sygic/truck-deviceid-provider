@@ -76,10 +76,28 @@
         app:layout_constraintTop_toBottomOf="@+id/editId"
         tools:layout_editor_absoluteY="7dp"
         />
+
+    <Button
+        android:id="@+id/btnAGetId"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Get alternative ID"
+        android:layout_margin="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnSetId"
+        tools:layout_editor_absoluteY="7dp"
+        />
+    <TextView android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:id="@+id/tvAGetId"
+              app:layout_constraintTop_toBottomOf="@id/btnAGetId"
+              android:layout_margin="10dp"
+    />
     <Button android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Get Products"
-            app:layout_constraintTop_toBottomOf="@id/btnSetId"
+            app:layout_constraintTop_toBottomOf="@id/tvAGetId"
             android:layout_margin="10dp"
             android:id="@+id/btnGetProducts"
     />
